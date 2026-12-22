@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>תוצאות</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a9dcff">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="תוצאות">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Varela+Round&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f1eaff;--ink:#38296b;--soft:#66568f;--card:#fff;--sky:#bfe6ff;--lilac:#d8c7ff;--pink:#ffb3da;--deep:#6a4fc4;--line:#ddd0fa}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Varela Round",Arial,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3,.big{font-family:Fredoka,"Varela Round",Arial,sans-serif;font-weight:600;line-height:1.15;margin:0}
+h2{font-size:26px}h3{font-size:19px}p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+a{color:var(--deep)}
+.wrap{max-width:860px;margin:auto;padding:0 16px}
+main section{margin-top:30px}
+.soft{color:var(--soft);font-size:15px}
+.btn{background:var(--deep);color:#fff;border-radius:22px;padding:8px 20px;font-family:Fredoka,Arial;font-weight:500}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card{background:var(--card);border-radius:26px;padding:20px}
+input,textarea{width:100%;border:2px solid var(--line);background:#fff;border-radius:16px;padding:9px 14px;min-height:46px}
+label{display:block;font-size:15px}
+
+/* שמיים */
+.sky{position:relative;overflow:hidden;background:linear-gradient(#a9dcff,#cfd0ff 62%,#ecd3fb);padding-bottom:58px}
+.sky>svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.sky .wrap{position:relative}
+.strip{display:block;width:100%;background:var(--pink);color:var(--ink);font-family:Fredoka,Arial;font-weight:600;font-size:19px;padding:10px 16px;position:relative}
+.dates{display:flex;justify-content:space-between;align-items:center;padding-top:8px}
+.dates button{width:44px;font-size:24px;border-radius:50%}
+.dates b{font-family:Fredoka,Arial;font-weight:500;font-size:18px}
+.water{display:grid;grid-template-columns:minmax(0,1fr) clamp(118px,32vw,190px);gap:14px;align-items:center;padding-top:6px}
+.water h1{font-size:clamp(30px,8vw,48px);line-height:1.08;text-wrap:balance}
+.water p{margin:10px 0 14px}
+.water svg{width:100%;height:auto;display:block}
+#liquid{transition:transform .8s ease}
+@media(min-width:700px){.moon{transform:translate(-104px,40px)}}
+.tw{animation:tw 3s ease-in-out infinite}.tw:nth-child(2n){animation-delay:1.1s}.tw:nth-child(3n){animation-delay:2s}
+@keyframes tw{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.tw{animation:none}#liquid{transition:none}}
+
+/* משבצות */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:12px;margin-top:14px}
+.tile{text-align:start;border-radius:24px;padding:14px;min-height:146px;display:flex;flex-direction:column;gap:4px;background:var(--c)}
+.tile time{font-family:Fredoka,Arial;font-weight:600;font-size:24px;line-height:1.1}
+.tile b{font-family:Fredoka,Arial;font-weight:500}
+.tile span{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.empty{grid-column:1/-1;border:2px dashed #bba6ee;border-radius:24px;padding:22px;text-align:center;color:var(--soft)}
+
+/* בחירת ארוחה */
+.meals{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px;margin-top:14px}
+.meals button{background:var(--c);border-radius:20px;padding:12px;font-family:Fredoka,Arial;font-weight:500;font-size:17px;line-height:1.2}
+.meals button[aria-pressed=true]{box-shadow:0 0 0 3px var(--deep)}
+.meals small{display:block;font:14px "Varela Round",Arial;margin-top:3px}
+#compose{margin-top:14px}
+fieldset{border:0;padding:0;margin:18px 0 0}
+legend{font-family:Fredoka,Arial;font-weight:600;font-size:18px;padding:0;margin-bottom:8px}
+legend small{font:14px "Varela Round",Arial;color:var(--soft)}
+.chip{background:#f1eaff;border-radius:18px;padding:8px 14px;text-align:start;line-height:1.3}
+.chip[aria-pressed=true]{background:var(--deep);color:#fff}
+.chip[aria-pressed=true]::before{content:"✓ "}
+.chip:disabled{opacity:.45}
+select{border:2px solid var(--line);border-radius:16px;background:#fff;padding:8px 12px;min-height:46px;width:100%;margin-top:10px}
+.note{background:#fff0f8;border-radius:16px;padding:10px 14px;font-size:15px;margin-top:12px}
+.save{width:100%;font-size:19px;min-height:54px;margin-top:16px}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.two .big{font-size:28px;margin-top:8px}
+#wchart{width:100%;height:90px;display:block;margin-top:8px}
+
+/* טבלת שבוע */
+table.week{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+.week thead th{font:500 14px/1.2 Fredoka,Arial;padding:6px 0;border-radius:12px}
+.week thead th.now{background:var(--deep);color:#fff}
+.week th[colspan]{text-align:start;font:500 15px Fredoka,Arial;padding:10px 4px 2px}
+.week td{padding:0}
+.week td button{width:100%;min-height:52px;border-radius:14px;background:#f1eaff;padding:0;font:600 15px/1.15 Fredoka,Arial;overflow-wrap:anywhere}
+.week td button.A{background:#bfe6ff}.week td button.B{background:#d8c7ff}.week td button.dance{background:#ffc9e5}.week td button.yoga{background:#c9f0ea}.week td button.other{background:#ffe6bd}
+.week td button.none{color:#7c6caa;font-weight:400}
+.week td button:disabled{opacity:.4;cursor:default}
+.ex{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;padding:18px 0;border-top:2px solid #ece3ff}
+.ex:first-of-type{border-top:0}
+.ex>.n{width:46px;height:46px;border-radius:50%;background:var(--c);display:grid;place-items:center;font:600 20px Fredoka,Arial}
+.ex .dose{font:600 17px Fredoka,Arial;color:var(--deep);margin:4px 0 6px}
+.ex p+p{margin-top:6px}
+.ex .row{margin-top:10px}
+.ex .btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44px}
+.today{background:#fff0f8;border-radius:22px;padding:18px 12px}
+.head{display:flex;align-items:center;gap:12px;border-radius:26px 26px 0 0;padding:18px 20px;background:var(--c)}
+.head+.card{border-radius:0 0 26px 26px;padding-block:4px 12px}
+.jump{margin-top:14px}
+.jump button{flex:1;border-radius:18px;background:#fff;font:500 16px Fredoka,Arial}
+
+/* הנחיות */
+ol,ul{margin:10px 0 0;padding-inline-start:24px}li+li{margin-top:8px}
+.foods{list-style:none;padding:0}
+.foods li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;margin:0;border-top:1px solid #ece3ff}
+.foods li span:last-child{flex:none;font-family:Fredoka,Arial;font-weight:500}
+.times{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+
+nav{position:fixed;inset:auto 0 0;background:#fff;box-shadow:0 -4px 20px #6a4fc426;display:flex;justify-content:center;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;max-width:200px;border-radius:20px;font:500 17px Fredoka,Arial;min-height:50px}
+nav button[aria-current=page]{background:var(--lilac)}
+dialog{border:0;border-radius:28px;padding:22px;width:min(440px,calc(100vw - 32px));color:var(--ink);background:#fff;max-height:85vh;overflow:auto}
+dialog::backdrop{background:#38296b80}
+.opts{display:grid;gap:8px;margin:14px 0}
+#msg{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:18px;padding:10px 18px;z-index:9;width:max-content;max-width:calc(100vw - 32px)}
+#sync{text-align:center;padding-top:14px;font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<div id="p-day">
+  <button class="strip" id="strip" hidden></button>
+  <header class="sky">
+    <svg class="scene" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="moon" d="M356 92a24 24 0 1 0 26 34 20 20 0 0 1-26-34z" fill="#fff6d6"/>
+      <g fill="#fff" opacity=".45"><path d="M40 210q4-40 46-36 18-38 60-22 40-14 52 26 40 0 36 32z"/><path d="M560 170q6-34 42-30 20-30 54-14 38-8 46 20 32 0 30 24z"/></g>
+      <g id="stars" fill="#fff"></g>
+      <path fill="#e2d6ff" d="M0 400V330q40-50 96-24 34-60 100-26 50-46 104 0 60-40 110 8 56-54 116-8 50-44 104 4 60-36 100 14 40-20 70 8v94z"/>
+      <path fill="#f1eaff" d="M0 400v-36q50-38 104-10 46-44 108-6 60-40 116 4 62-38 118 4 56-42 116-2 54-32 104 4 70-32 134 8v34z"/>
+    </svg>
+    <div class="wrap">
+      <div class="dates"><button id="prev" aria-label="היום הקודם">›</button><b id="dlabel"></b><button id="next" aria-label="היום הבא">‹</button></div>
+      <div class="water">
+        <div><h1 id="wq"></h1><p id="wsub"></p><div class="row"><button class="btn" id="wyes">כן, שתיתי!</button><button class="btn alt" id="wplus">+ כוס</button><button class="btn alt" id="wminus" aria-label="להוריד כוס">−</button></div></div>
+        <svg viewBox="0 0 150 230" role="img" aria-labelledby="wt"><title id="wt">כמות המים היום</title>
+          <defs><clipPath id="bot"><path d="M56 40V78Q14 96 14 146 14 214 75 214T136 146Q136 96 94 78V40Z"/></clipPath><linearGradient id="lg" x2="0" y2="1"><stop stop-color="#7fd0ff"/><stop offset="1" stop-color="#a58bf5"/></linearGradient></defs>
+          <ellipse cx="75" cy="219" rx="52" ry="7" fill="#9d86d8" opacity=".35"/>
+          <g clip-path="url(#bot)"><rect width="150" height="230" fill="#fff" opacity=".6"/><g id="liquid"><path d="M-20 84q22-9 45 0t45 0 45 0 45 0 45 0V400H-20z" fill="url(#lg)"/><g fill="#fff" opacity=".8"><circle cx="48" cy="150" r="4"/><circle cx="96" cy="128" r="3"/><circle cx="84" cy="180" r="5"/><circle cx="60" cy="196" r="2.5"/><path d="M104 160l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g></g><path d="M94 78Q136 96 136 146 136 214 75 214 118 200 118 146 118 100 82 78z" fill="#6a4fc4" opacity=".12"/></g>
+          <path d="M56 40V78Q14 96 14 146 14 214 75 214T136 146Q136 96 94 78V40Z" fill="none" stroke="#fff" stroke-width="5"/>
+          <path d="M28 142q2-28 24-40" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+          <rect x="49" y="32" width="52" height="12" rx="6" fill="#fff"/><path d="M59 32V16q16-9 32 0v16z" fill="#ffb3da"/><path d="M82 13q9 2 9 4v15h-9z" fill="#e88fc0"/>
+          <path d="M52 62q23 10 46 0" stroke="#ff8fc9" stroke-width="5" fill="none"/><path d="M75 66c-7-9-17 1 0 12 17-11 7-21 0-12z" fill="#ff8fc9"/>
+          <text id="wnum" x="75" y="152" text-anchor="middle" direction="ltr" style="font:600 28px Fredoka,Arial" fill="#38296b"></text><text x="75" y="172" text-anchor="middle" style="font:15px Varela Round,Arial" fill="#38296b">ליטר</text>
+        </svg>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section style="margin-top:8px"><h2 id="ateh">אכלתי היום</h2><div class="tiles" id="tiles"></div><p class="soft" id="gap" style="margin-top:10px"></p></section>
+    <section><h2>תבחרי ארוחה</h2><div class="meals" id="meals"></div><div class="card" id="compose" hidden></div></section>
+    <section><h2>שקילה וצעדים</h2>
+      <div class="two">
+        <div class="card"><label for="weight">משקל הבוקר (ק״ג)</label><input id="weight" inputmode="decimal" autocomplete="off"><p class="soft" id="wdiff" style="margin-top:8px"></p><svg id="wchart" hidden role="img" aria-label="גרף השקילות האחרונות"></svg></div>
+        <div class="card"><label for="steps">צעדים היום</label><input id="steps" inputmode="numeric" autocomplete="off"><p class="big" id="savg"></p><p class="soft" id="ssub"></p></div>
+      </div>
+    </section>
+    <section class="card"><h2>לעדכן את המאמנת</h2><label for="note" class="soft" style="margin:8px 0">חריגות, אירועים ויציאות שכדאי לתכנן מראש</label><textarea id="note" rows="3"></textarea><button class="btn" id="copy" style="margin-top:10px">להעתיק סיכום יומי</button><textarea id="sum" rows="8" readonly hidden style="margin-top:10px" aria-label="הסיכום היומי"></textarea></section>
+  </main>
+</div>
+
+<div id="p-train" hidden>
+  <main class="wrap">
+    <section style="margin-top:20px" class="card" id="weekcard">
+      <div class="dates" style="padding:0 0 6px"><button id="wprev" aria-label="השבוע הקודם">›</button><h1 id="wlabel" style="font-size:24px;text-align:center"></h1><button id="wnext" aria-label="השבוע הבא">‹</button></div>
+      <table class="week" id="week"></table>
+      <button class="btn alt" id="copyweek" style="margin-top:12px">להעתיק שיבוץ מהשבוע הקודם</button>
+    </section>
+    <div class="row jump"><button data-j="A">אימון A</button><button data-j="B">אימון B</button><button data-j="abs">בטן</button></div>
+    <div id="workouts"></div>
+  </main>
+</div>
+
+<div id="p-guide" hidden>
+  <main class="wrap">
+    <section style="margin-top:24px"><h1 style="font-size:34px">ההנחיות שלי</h1>
+      <div class="card" style="margin-top:14px"><h2>הכי חשוב</h2><ul>
+        <li>2 ליטר מים ביום, חובה.</li><li>8,000 עד 10,000 צעדים ביום, ולשמור על ממוצע גבוה.</li><li>לתעד את השקילה כל יום.</li>
+        <li>אפשר לשנות את סדר הארוחות. לא אכלת בבוקר? משלימים אחר הצהריים או לקראת הערב.</li>
+        <li>בכל חריגה מעדכנים את המאמנת. לפני אירוע או יציאה מדברות ומתכננות יחד.</li></ul></div>
+      <div class="card" style="margin-top:14px"><h2>כללי התפריט</h2><p style="margin-top:8px">בסך הכול 1,500 קלוריות ו-100 גרם חלבון ביום.</p><ul>
+        <li>בוחרים מאכל אחד בכל נקודה.</li><li>המשקל של המאכלים הוא אחרי בישול.</li><li>בטיגון משתמשים רק בתרסיס שמן.</li>
+        <li>תבלינים חופשי: פלפל, כורכום, גריל עוף, קינמון. מעט רטבים לייט, בהתייעצות עם המאמנת.</li>
+        <li>3 עד 4 שעות בין ארוחה לארוחה.</li><li>פעם בשבוע מנה מותרת, בתיאום עם המאמנת. באותו יום מורידים את הפחמימה של הצהריים.</li></ul>
+        <p class="soft" style="margin-top:12px">התפריט אינו המלצה רפואית. יש להתייעץ עם הרופא המטפל.</p></div>
+    </section>
+    <section class="card"><h2>שעות המים</h2><p class="soft" style="margin-top:6px">בתפריט הכמויות צמודות לארוחות. אלה השעות שלפיהן מופיעה השאלה, ואפשר להתאים אותן ליום שלך.</p><div class="times">
+      <label for="t0">1 ליטר עד<input type="time" id="t0"></label><label for="t1">1.5 ליטר עד<input type="time" id="t1"></label><label for="t2">2 ליטר עד<input type="time" id="t2"></label></div></section>
+    <section class="card"><h2>רשימת הקלוריות הטבעונית</h2><p class="soft" style="margin-top:6px">הערכים מחושבים מהתווית של כל מוצר, לפי הכמות שבסוגריים. מוצרים בלי רכיבים מן החי, אבל בחלקם יש אזהרה "עלול להכיל חלב". הרכיבים משתנים, אז כדאי להציץ באריזה.</p><label for="q" style="margin-top:12px">חיפוש מאכל</label><input id="q" type="search"><div id="foods"></div></section>
+    <section class="card"><h2>גיבוי והעברה</h2><p class="soft" style="margin-top:6px">מעתיקים כאן את כל מה שסימנת, ושומרים בפתק או מדביקים באותו מקום באפליקציה שבמכשיר אחר.</p><button class="btn" id="b-out" style="margin-top:12px">להעתיק גיבוי</button><label for="b-in" style="margin-top:16px">להדביק כאן גיבוי</label><textarea id="b-in" rows="3" dir="ltr" autocomplete="off" spellcheck="false"></textarea><button class="btn alt" id="b-load" style="margin-top:10px">לשחזר מהגיבוי</button></section>
+  </main>
+</div>
+
+<p id="sync" role="status" class="wrap"></p>
+<nav aria-label="ראשי"><button data-t="day">היום</button><button data-t="train">אימונים</button><button data-t="guide">הנחיות</button></nav>
+<dialog id="dlg"></dialog>
+<div id="msg" role="status" hidden></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---------- תוכן התוכנית ---------- */
+const FAT=['חצי אבוקדו','2 כפות טחינה','2 כפיות שמן זית','8 שקדים','4 אגוזי מלך'];
+const MEALS={
+ breakfast:{n:'ארוחת בוקר',c:'#ffe6bd',kc:250,pr:20,tip:'שעות מומלצות: 10:00 עד 11:30',g:[
+  {k:'drink',t:'משקה',h:'עד כוס חלב סויה ביום',o:['שוקו','תה']},
+  {k:'protein',t:'חלבון',o:['מעדן חלבון סויה','משקה חלבון']}]},
+ lunch:{n:'ארוחת צהריים',c:'#bfe6ff',kc:550,pr:40,tip:'לפחות 1 ליטר מים עד הארוחה הזאת',g:[
+  {k:'protein',t:'חלבון',o:['חבילת טופו','שעועית לבנה 250 גרם','גרגירי חומוס 250 גרם','עדשים 220 גרם','אפונה 250 גרם','אדממה 250 גרם','2 שניצל תירס צמחוני','3 בורגר צמחוני טבעול']},
+  {k:'carb',t:'פחמימה',o:['אורז 170 גרם (7 כפות)','בורגול 190 גרם (8 כפות)','תפוח אדמה 180 גרם (2 בינוניים)','פתיתים 150 גרם (5.5 כפות)','קוסקוס 140 גרם (5.5 כפות)','בטטה 200 גרם (אחת בינונית)','אטריות שעועית 160 גרם (8 כפות)','פסטה קטניות 130 גרם (5 כפות)']},
+  {k:'fat',t:'מנת שומן',h:'אם האוכל מבושל עם רוטב, לא מוסיפים',o:[...FAT,'בלי, האוכל מבושל ברוטב']},
+  {k:'veg',t:'ירקות',h:'3 לבחירה',max:3,o:['מלפפון','עגבנייה','10 עגבניות שרי','גזר','ברוקולי 100 גרם','כרובית 100 גרם','גמבה']}]},
+ snack:{n:'ארוחת ביניים',c:'#ffc9e5',kc:250,pr:20,tip:'לפחות 1.5 ליטר מים עד הארוחה הזאת',g:[
+  {k:'protein',t:'חלבון',o:['אדממה 200 גרם','יוגורט']},
+  {k:'fat',t:'פרי או חטיף',h:'אחד לבחירה, חטיף עד 150 קלוריות',snack:1,o:['בננה','תפוח','אגס','תמר','5 תותים','12 ענבים','12 אוכמניות']}]},
+ dinner:{n:'ארוחת ערב',c:'#d8c7ff',kc:450,pr:20,tip:'לפחות 2 ליטר מים עד הארוחה הזאת',g:[
+  {k:'carb',t:'פחמימה',o:['3 פרוסות לחם קל או כוסמין','פיתה כוסמין','6 פריכיות אורז','תירס 180 גרם','טורטייה מופחתת קלוריות','5 דפי אורז']},
+  {k:'protein',t:'חלבון',o:['חביתת טופו 150 גרם','אפונה 200 גרם','גרגרי חומוס 200 גרם','2 כפות ממרח גבינה סויה 9%']},
+  {k:'fat',t:'מנת שומן',o:[...FAT,'2 כפות חומוס']},
+  {k:'veg',t:'ירקות',h:'3 עד 4 לבחירה',max:4,o:['מלפפון','עגבנייה','12 עגבניות שרי','גמבה','גזר','בצל','קישוא 100 גרם','סלק','כרוב מבושל 100 גרם','ברוקולי מבושל 100 גרם','כרובית מבושלת 100 גרם','שעועית ירוקה 100 גרם']}]},
+ treat:{n:'מנה מותרת',c:'#c9f0ea',tip:'פעם בשבוע, בתיאום עם המאמנת. היום בלי פחמימה בצהריים.',g:[]}
+};
+const F=s=>s.trim().split('\n').map(l=>{const [n,k,p]=l.split('|');return{n,k:+k,p:p&&+p}});
+const FOODS={
+'חטיפים':F(`שקית במבה קטנה (25 גרם)|134
+שקית במבה מתוקה (30 גרם)|139
+חצי שקית ביסלי גריל (25 גרם)|127
+חצי שקית ביסלי ברביקיו (25 גרם)|132
+חצי שקית ביסלי בצל (25 גרם)|126
+חצי שקית ביסלי פיצה (25 גרם)|130
+חצי שקית ביסלי פלאפל (25 גרם)|128
+דובונים כוכבים (40 גרם)|210
+דובונים לבבות (40 גרם)|215
+בייגלה שמיניות (30 גרם)|120
+חצי שקית תפוצ'יפס טבעי (25 גרם)|137
+חצי שקית תפוצ'יפס שמנת בצל (25 גרם)|135
+חצי שקית תפוצ'יפס קראנץ' מקסיקני (25 גרם)|135
+חצי שקית תפוצ'יפס קראנץ' טבעי (25 גרם)|137
+חצי שקית תפוצ'יפס קראנץ' גריל (25 גרם)|134
+חצי שקית דוריטוס חמוץ חריף (25 גרם)|132
+חצי שקית דוריטוס טבעי (25 גרם)|129
+חצי שקית דוריטוס גריל (25 גרם)|133
+חצי שקית דוריטוס חריף אש (25 גרם)|133
+חצי שקית צ'יטוס פופס (27.5 גרם)|147
+חצי שקית צ'יטוס איקס עיגול (27.5 גרם)|142
+חצי שקית צ'יטוס אפוי קטשופ (27.5 גרם)|145
+צ'יטוס קראנץ' חמאת בוטנים (30 גרם)|166
+חטיף עדשים פרוצ'יטו ברביקיו (40 גרם)|168|11
+שקית פרו פריכיות ברביקיו (55 גרם)|229|20`),
+'חטיפי אנרגיה וקורנפלקס':F(`קורנפלקס פיטנס קלאסי (30 גרם)|110
+קורנפלקס פיטנס פירות (30 גרם)|110
+קורנפלקס של אלופים תלמה (30 גרם)|113
+ברנפלקס תלמה (30 גרם)|101
+חטיף תמרים ובוטנים פרי (25 גרם)|96
+חטיף תמרים וקשיו פרי (25 גרם)|99
+חטיף חלבון ProteinPro סופט שוקולד קראנץ׳ וניל (55 גרם)|215|15
+חטיף דגנים, תמרים וקינמון פרי (22 גרם)|67
+חטיף דגנים, שוקולד מריר ואגוזים פרי (20 גרם)|69
+חטיף גרנולה קשיו וקוקוס רפאל'ס (30 גרם)|122
+חטיף גרנולה שקדים וטחינה רפאל'ס (30 גרם)|129
+חטיף שיבולת שועל מייפל רמי לוי (21 גרם)|91
+חטיף שיבולת שועל קינמון רמי לוי (21 גרם)|90
+פריכונים בטעם טבעי (30 גרם)|115
+חטיפי טורטיה שום בצל (25 גרם)|111
+פיטנס פריכיות דקות תירס (20 גרם)|77
+פיטנס חטיפי פריכיות קטניות ומלח ים (30 גרם)|129
+פיטנס חטיפי פריכיות נימוחות קינמון (30 גרם)|132
+פיטנס מיני פריכיות חומוס וקינואה (30 גרם)|129
+אנרג'י צ'יפס אורז ברביקיו (30 גרם)|130`),
+'מתוקים':F(`4 קוביות שוקולד פרה מריר (16.7 גרם)|85
+שוקולד פרה מריר 60% (20 גרם)|109
+שוקולד פנדה קלאסי (20 גרם)|111
+שוקולד פנדה קרמלח (20 גרם)|107
+שוקולד פנדה אגוזי לוז (20 גרם)|115
+שוקולד פנדה קרם בוטנים (20 גרם)|110
+שוקולד מריר צ'וקטה 70% (20 גרם)|109
+שוקולד מריר צ'וקטה 85% (20 גרם)|114
+שוקולד מריר לינדט אקסלנס 70% (20 גרם)|122
+שוקולד מריר ריטר ספורט 81% (20 גרם)|121
+שוקולד מריר כרמית ללא סוכר (20 גרם)|88
+2 יחידות רבע לשבע טבעוני (20.8 גרם)|102
+2 יחידות בפלות עלית (20.8 גרם)|107
+2 יחידות בפלות טורטית (22.5 גרם)|127
+פינוקיות פסק זמן (25 גרם)|131
+פינוקיות טורטית במילוי שקדים (25 גרם)|132
+2 עוגיות אוראו רגיל (22 גרם)|104
+עוגיות לוטוס (25 גרם)|121
+עוגיות קרמוגית במילוי קרם אגוזים (25 גרם)|127
+עוגיות קרמוגית במילוי קרם שוקולד (25 גרם)|130
+עוגיות קרמוגית קרמל מלוח (25 גרם)|134
+ערגליות מיניס תות (30 גרם)|125
+עוגיות שוקוצ'יפס אסם (25 גרם)|129
+עוגיות פיטנס שוקולד מריר (25 גרם)|118
+חלבה וניל, פרוסה (25 גרם)|136
+כף נוטלה פרווה (צמחית) (15 גרם)|80
+כף ממרח השחר פרווה (15 גרם)|82
+כף ממרח לוטוס (15 גרם)|88
+כף ממרח חלווה פיסטוק סוויטאנגו (15 גרם)|57`),
+'גבינות, טופו ומעדני סויה':F(`פרוסת ויולייף אורגינל (20 גרם)|59|0
+פרוסת ויולייף עם זיתים (20 גרם)|57|0
+ויולייף קרמי אורגינל (30 גרם)|72|0
+ויולייף קרמי שום ועשבי תיבול (30 גרם)|64|0
+ממרח סויה 9% טבעי (30 גרם)|38|2
+ממרח סויה 9% שום שמיר (30 גרם)|38|2
+ממרח סויה בסגנון שמנת טופוטי (30 גרם)|56|1
+טופו אורגני ליב (100 גרם)|137|16
+טופו ויילר (100 גרם)|140|16
+טופו משק צוריאל (100 גרם)|151|16
+מעדן דנונה פרו סויה 20 מתיקות מעודנת|190|20
+מעדן דנונה פרו סויה 20 תות|190|20
+מעדן סויה ביו טבעי אלטרנטיב (150 גרם)|92|6
+מעדן סויה ביו תות אלטרנטיב (150 גרם)|132|5
+מעדן סויה ביו אפרסק אלטרנטיב (150 גרם)|132|5
+מעדן סויה וניל אלפרו (125 גרם)|111|4
+מעדן סויה שוקו אלפרו (125 גרם)|104|4
+מעדן סויה שוקולד מריר אלפרו (125 גרם)|119|4
+כוס משקה סויה מועשר (200 מ״ל)|92|7
+כוס משקה סויה לייט (200 מ״ל)|64|7
+כוס משקה סויה וניל אלפרו (200 מ״ל)|108|7
+כוס משקה סויה שוקו אלפרו (200 מ״ל)|122|6`),
+'רטבים':F(`כף קטשופ אסם (15 גרם)|16
+כף קטשופ ללא תוספת סוכר אסם (15 גרם)|6
+כף ברביקיו קנור (15 גרם)|20
+כף חרדל תלמה (15 גרם)|18
+כף חרדל דיז'ון יד מרדכי (15 גרם)|22
+כף מיונז טבעוני הלמנס (15 גרם)|55
+כף צ'ילי מתוק מאסטר שף (15 גרם)|21
+כף צ'ילי מתוק מופחת סוכר קנור (15 גרם)|13`)};
+
+const TYPES={A:'A',B:'B',dance:'ריקוד',yoga:'יוגה',other:'אחר'};
+const BIKE='שכבי על הגב, ידיים מאחורי הראש ורגליים באוויר. קרבי מרפק לברך הנגדית בזמן שהרגל השנייה נמתחת, והחליפי צד.',
+ CRUNCH='שכבי על הגב, ברכיים כפופות וכפות רגליים על הרצפה. הרימי ראש ושכמות בכוח הבטן, בלי למשוך את הצוואר, ורדי לאט.',
+ REV='שכבי על הגב והרימי רגליים כפופות. הקפיצי את האגן מעט מהרצפה בכוח הבטן והורידי בשליטה.',
+ PL='הישעני על האמות, מרפקים מתחת לכתפיים. גוף בקו ישר מהראש לעקבים, בטן וישבן אסופים, וממשיכים לנשום.',
+ SIDE='שכבי על הצד והישעני על האמה, מרפק מתחת לכתף. הרימי את האגן עד שהגוף בקו ישר.';
+/* n שם, d כמות, h איך עושים, c הערת המאמנת, v סרטונים, t שעון */
+const WORK={
+A:{t:'אימון A',c:'#bfe6ff',x:[
+ {n:'חימום: דונקי קיק עם גומיית התנגדות',d:'3 סטים × 20 חזרות',h:'עמדי על שש עם הגומייה מעל הברכיים. בעטי רגל אחת לכיוון התקרה, כווצי את הישבן למעלה וחזרי לאט.',c:'בעיטה לתקרה: 10 חזרות עם ברך כפופה ו-10 עם רגל ישרה.',v:['BNDw4ciQoQI']},
+ {n:'גלוט ברידג׳',d:'3 סטים × 15 חזרות',h:'שכבי על הגב, ברכיים כפופות וכפות רגליים ברוחב האגן. הרימי את האגן עד קו ישר מהכתפיים לברכיים, ורדי לאט.',c:'בעלייה לכווץ את הישבן, בלי להקשית את הגב. אפשר להוסיף גומיית התנגדות ומשקולת.',v:['cruqsnAyU6A']},
+ {n:'ספליט סקוואט / מכרע סטטי',d:'2 סטים × 10 חזרות',h:'עמדי בפיסוק קדימה ואחורה. רדי ישר למטה עד ששתי הברכיים כפופות, ועלי בדחיפה מהעקב הקדמי בלי להזיז את הרגליים.',c:'לוודא שהברך הקדמית לא קורסת פנימה ונשארת בקו אחד עם כף הרגל.',v:['9gglI77Kzq8']},
+ {n:'שכיבות סמיכה',d:'3 סטים × 8 עד 10 חזרות',h:'ידיים מעט יותר רחבות מהכתפיים וגוף בקו ישר. רדי עם החזה לכיוון הרצפה ודחפי חזרה למעלה.',c:'אם קשה, ברכיים על הרצפה. אם אפשר, ברכיים באוויר.',v:['20X8EsmKutQ']},
+ {n:'קומנדו פלאנק',d:'2 סטים × 10 חזרות',h:'התחילי בפלאנק על האמות. עלי יד אחרי יד לפלאנק על ידיים ישרות, ורדי חזרה יד אחרי יד.',c:'הגב והאגן נשארים בקו ישר, והאגן לא מתנדנד.',v:['ennvzo71HyM']},
+ {n:'לאנג׳ בולגרי',d:'3 סטים × 12 חזרות',h:'הניחי כף רגל אחורית על כיסא או ספה יציבים. רדי עם הברך האחורית לכיוון הרצפה ועלי בדחיפה מהרגל הקדמית.',c:'עם גומייה.',v:['5M1k1Hn_dO8']},
+ {n:'ישיבה סטטית כנגד קיר',d:'2 סטים × דקה',h:'החליקי עם הגב לאורך הקיר עד שהברכיים בזווית ישרה, כאילו את יושבת על כיסא, והחזיקי.',c:'ישבן וגב צמודים לקיר. לפתוח שעון של דקה.',v:['Yp3ZwACK9v4'],t:1}]},
+B:{t:'אימון B',c:'#d8c7ff',x:[
+ {n:'היפ טראסט על רגל אחת',d:'3 סטים × 10 חזרות',h:'הישעני עם השכמות על ספה או ספסל, כף רגל אחת על הרצפה והשנייה באוויר. הרימי את האגן, כווצי את הישבן למעלה ורדי לאט.',v:['rnz-HrKJNDc']},
+ {n:'כלב משתין',d:'2 סטים × 20 חזרות',h:'עמדי על שש. בברך כפופה הרימי רגל אחת הצידה, בלי לסובב את הגב, והחזירי לאט.',c:'10 חזרות ברך נפתחת לצד ו-10 מעגלים החוצה.',v:['ZVfcRHhcBgg']},
+ {n:'סקוואט עם עצירה',d:'3 סטים × 8 עד 10 חזרות',h:'רגליים ברוחב הכתפיים. רדי כאילו את מתיישבת על כיסא, חזה פתוח ועקבים על הרצפה, עצרי למטה ועלי.',c:'להישאר למטה 2 עד 3 שניות.',v:['TarH6qplP40']},
+ {n:'בירד דוג',d:'2 סטים × 10 חזרות',h:'עמדי על שש. ישרי יד אחת קדימה ואת הרגל הנגדית אחורה, גב ישר ואגן יציב, חזרי והחליפי.',c:'10 חזרות, יד נגדית לרגל.',v:['ZdAHe9_HeEw']},
+ {n:'בטן: אופניים',d:'2 סטים × 20 חזרות',h:BIKE,c:'להחזיק שנייה בכל צד.',v:['wnuLak2onoA']},
+ {n:'כפיפות בטן',d:'3 סטים × 20 חזרות',h:CRUNCH,v:['Xyd_fa5zoEU']},
+ {n:'בטן: הרמת אגן',d:'2 סטים × 10 חזרות',h:REV,c:'הקפצה של האגן. אם אפשר, ראש למעלה.',v:['gAyTBB4lm3I']},
+ {n:'פלאנקים: צד ימין, צד שמאל, אמצע',d:'סט אחד × 60 שניות',h:SIDE+' באמצע: '+PL,v:['N_s9em1xTqU','Fcbw82ykBvY'],vl:['סרטון לצד','סרטון לאמצע'],t:1}]},
+abs:{t:'בטן',c:'#ffc9e5',x:[
+ {n:'אופניים',d:'2 סטים × 20 חזרות',h:BIKE,c:'להחזיק שנייה בכל צד.',v:['wnuLak2onoA']},
+ {n:'כפיפות בטן',d:'2 סטים × 20 חזרות',h:CRUNCH,v:['Xyd_fa5zoEU']},
+ {n:'פינגווין',d:'2 סטים × 20 חזרות',h:'שכבי על הגב, ברכיים כפופות. הרימי מעט את השכמות וגעי עם היד בעקב באותו צד, פעם ימין ופעם שמאל.',v:['9bR-elyolBQ']},
+ {n:'אופניים, גרסה נוספת',d:'2 סטים, מספר החזרות לא צוין בתוכנית',h:BIKE,v:['-nJkAJpQemI']},
+ {n:'הרמת אגן',d:'2 סטים × 10 חזרות',h:REV,c:'הקפצה של האגן. אם אפשר, ראש למעלה.',v:['gAyTBB4lm3I']},
+ {n:'פלאנק לצד',d:'2 סטים × 10 חזרות',h:SIDE+' הורידי את האגן כמעט עד הרצפה והרימי חזרה.',c:'ישבן עולה ויורד.',v:['N_s9em1xTqU']},
+ {n:'פלאנק אמצע',d:'סט אחד × 60 שניות',h:PL,v:['Fcbw82ykBvY'],t:1},
+ {n:'סקוואט קפיצה',d:'2 סטים × 10 חזרות',h:'רדי לסקוואט, קפצי למעלה ונחתי רך על כל כף הרגל, ישר לתוך הסקוואט הבא.',v:['txLE-jOCEsc']},
+ {n:'ברכיים לחזה',d:'2 סטים × 10 חזרות',h:'בעמידה זקופה, הרימי ברך אחרי ברך לכיוון החזה בקצב, עם בטן אסופה.',v:['Cmxr9xcNhgU']}]}
+};
+
+/* ---------- תאריכים ---------- */
+const p2=n=>String(n).padStart(2,'0'), iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const at=s=>{const [y,m,d]=s.split('-');return new Date(+y,m-1,+d,12)}, add=(s,n)=>{const d=at(s);d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>iso(new Date()), hm=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())}, mins=t=>+t.slice(0,2)*60+ +t.slice(3), clock=m=>p2(Math.floor(m/60)%24)+':'+p2(m%60);
+const sunday=s=>add(s,-at(s).getDay()), DN=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'], DF=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const short=s=>+s.slice(8)+'.'+ +s.slice(5,7);
+
+/* ---------- שמירה: מצב = מה שנשמר + שינויים שעוד לא נשלחו ---------- */
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+const LOCAL=!window.claude?.use; /* אפליקציה במסך הבית: הנתונים נשמרים במכשיר עצמו */
+const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const merge=(a,b)=>{const o={...(a||{})};for(const k in b)o[k]=obj(b[k])&&obj(o[k])?merge(o[k],b[k]):b[k];return o};
+let saved=LOCAL&&ls.get('plan-data')||{}, queue=ls.get('plan-queue')||[], col=null, ready=false, busy=false;
+let view={};
+const rebuild=()=>{view={...saved};for(const q of queue)view[q.id]=merge(view[q.id],q.patch)};
+rebuild();
+const day=d=>view['d-'+d]||{};
+const mealsOf=d=>Object.entries(day(d).meals||{}).filter(e=>e[1]).map(([id,m])=>({id,...m})).sort((a,b)=>a.time<b.time?-1:1);
+const put=(id,date,patch)=>{if(LOCAL){saved={...saved,[id]:merge(saved[id],{date,...patch})};if(!ls.set('plan-data',saved))say('השמירה במכשיר נכשלה');rebuild();render();return}queue.push({id,patch:{date,...patch}});ls.set('plan-queue',queue);rebuild();render();flush()};
+const save=(d,patch)=>put('d-'+d,d,patch);
+async function flush(){
+  if(!ready||busy)return; busy=true;
+  try{while(queue.length){const q=queue[0],r=col.doc(q.id),s=await r.get();
+    if(s.exists)await r.update(q.patch);else await r.set(q.patch);
+    saved={...saved,[q.id]:merge(saved[q.id],q.patch)};queue.shift();ls.set('plan-queue',queue)}
+    sync('');
+  }catch(e){sync('השמירה מתעכבת. השינויים שמורים במכשיר ויישלחו שוב לבד.');setTimeout(flush,15000)}
+  busy=false;
+}
+const sync=t=>{$('sync').textContent=t};
+async function connect(){
+  const local='הנתונים נשמרים כרגע רק במכשיר הזה.';
+  if(LOCAL){sync('הנתונים נשמרים במכשיר הזה בלבד. אפשר לגבות אותם במסך ההנחיות.');navigator.storage?.persist?.().catch(()=>{});return}
+  sync('טוענת את הנתונים שלך…');
+  const late=setTimeout(()=>sync('החיבור איטי. אפשר להמשיך למלא, והכול יישלח כשיתחבר.'),10000);
+  try{
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]), uid=await user?.id();
+    if(!db||!uid){clearTimeout(late);sync(local);return}
+    col=db.collection('data/users/'+uid);
+    col.orderBy('date','desc').limit(500).onSnapshot(s=>{
+      const next={};for(const d of s.docs)next[d.id]=d.data();
+      saved=s.metadata.fromCache?{...saved,...next}:next;rebuild();render();
+      if(!s.metadata.fromCache){clearTimeout(late);if(!ready){ready=true;sync('')}flush()}
+    },()=>{clearTimeout(late);ready=false;sync('החיבור לנתונים נותק. השינויים נשמרים במכשיר עד לפתיחה הבאה.')});
+  }catch{clearTimeout(late);sync(local)}
+}
+
+/* ---------- מצב תצוגה ---------- */
+let cur=today(), wk=sunday(cur), tab='day', seenToday=cur, draft=null, msgT;
+const say=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(msgT);msgT=setTimeout(()=>$('msg').hidden=true,2600)};
+const waterTimes=()=>view.settings?.water||['14:30','18:00','21:00'];
+const lit=ml=>ml/1000+'\u00a0ליטר';
+const plan=d=>{const x=day(d),t=TYPES[x.plan],a=(x.abs||[]).filter(Number.isInteger);return{t,a,k:x.plan}};
+const hit=d=>day(d).goal??(day(d).steps>=8000); /* סימון ידני גובר על מספר הצעדים */
+
+function rWater(){
+  const ml=day(cur).water||0, T=waterTimes().map((t,i)=>({t,ml:[1000,1500,2000][i]})), isT=cur===today();
+  const now=hm(), goal=T.find(x=>now<=x.t)||T[2];
+  $('wnum').textContent=(ml/1000).toFixed(2).replace(/0$/,'');
+  $('liquid').style.transform=`translateY(${130-Math.min(ml/2000,1)*122}px)`;
+  let q,sub,yes=false;
+  if(!isT){q=ml>=2000?'2 ליטר, יופי!':'כמה מים שתית?';sub='היעד היומי: 2 ליטר'}
+  else if(ml>=2000){q='שתית 2 ליטר היום!';sub='היעד היומי הושלם'}
+  else if(ml>=goal.ml){const n=T.find(x=>x.ml>ml);q='מעולה, שתית '+lit(ml)+'!';sub=`היעד הבא: ${lit(n.ml)} עד ${n.t}`}
+  else{q=`כבר שתית ${lit(goal.ml)} מים היום?`;sub=now<=goal.t?`היעד: עד ${goal.t}`:`השעה ${goal.t} כבר עברה, זה הזמן להשלים`;yes=goal.ml}
+  $('wq').textContent=q;$('wsub').textContent=sub;$('wyes').hidden=!yes;$('wyes').onclick=()=>save(cur,{water:yes});$('wminus').disabled=!ml;
+}
+function rDay(){
+  const isT=cur===today(), d=day(cur), P=plan(cur), ms=mealsOf(cur);
+  $('dlabel').textContent=(isT?'היום, ':'')+'יום '+DF[at(cur).getDay()]+' '+short(cur);
+  $('next').disabled=isT;$('next').style.opacity=isT?.3:1;
+  const s=$('strip');s.hidden=!P.t&&!P.a.length;
+  s.textContent=(P.t?`יום של אימון ${P.t}`:'יום של תרגילי בטן')+(P.a.length?(P.t?' + בטן ':' ')+P.a.join(', '):'')+' 💪🏻'+(d.done?' 🩷':'');
+  $('ateh').textContent=isT?'אכלתי היום':'אכלתי ביום '+DF[at(cur).getDay()];
+  $('tiles').innerHTML=ms.map(m=>{const M=MEALS[m.type]||MEALS.treat;return`<button class="tile" data-m="${esc(m.id)}" style="--c:${M.c}"><time>${esc(m.time)}</time><b>${M.n}</b><span>${[...(m.items||[]),m.extra].filter(Boolean).map(esc).join(', ')}</span></button>`}).join('')||'<p class="empty">כל ארוחה שתסמני תופיע כאן כמשבצת עם השעה.</p>';
+  const last=ms.filter(m=>m.type!=='treat').at(-1);
+  $('gap').textContent=isT&&last&&mins(last.time)+180<1440?`הארוחה הבאה מומלצת בין ${clock(mins(last.time)+180)} ל-${clock(mins(last.time)+240)}.`:'';
+  const have=new Set(ms.map(m=>m.type));
+  $('meals').innerHTML=Object.entries(MEALS).map(([k,M])=>`<button data-k="${k}" id="mk-${k}" aria-pressed="${draft?.type===k}" style="--c:${M.c}">${M.n}<small>${have.has(k)?'✓ נאכלה':M.kc?M.kc+' קלוריות':'פעם בשבוע'}</small></button>`).join('');
+  for(const [id,v] of [['weight',d.weight],['steps',d.steps],['note',d.note]])if(document.activeElement!==$(id))$(id).value=v??'';
+  /* משקל */
+  const W=Object.values(view).filter(x=>x.weight&&x.date<=cur).sort((a,b)=>a.date<b.date?-1:1).slice(-14), pr=W.filter(x=>x.date<cur).at(-1);
+  $('wdiff').textContent=d.weight&&pr?(x=>Math.abs(x)<.05?'ללא שינוי':(x>0?'עלייה של ':'ירידה של ')+Math.abs(x).toFixed(1)+' ק״ג')(d.weight-pr.weight)+` מהשקילה ב-${short(pr.date)}`:pr?`שקילה קודמת: ${pr.weight} ק״ג ב-${short(pr.date)}`:'השקילה הראשונה שלך תופיע כאן.';
+  chart(W);
+  /* צעדים */
+  const S=[];for(let i=0;i<7;i++){const n=day(add(cur,-i)).steps;if(n)S.push(n)}
+  const avg=S.length?Math.round(S.reduce((a,b)=>a+b)/S.length):0;
+  $('savg').textContent=avg?avg.toLocaleString('en-US'):'';
+  $('ssub').textContent=avg?`ממוצע 7 הימים האחרונים. ${avg>=8000?'את ביעד!':'היעד: 8,000 עד 10,000'}`:'היעד: 8,000 עד 10,000 צעדים ביום';
+}
+function chart(W){
+  const s=$('wchart');s.toggleAttribute('hidden',W.length<2);if(W.length<2)return;
+  const w=s.clientWidth||260,v=W.map(x=>x.weight),lo=Math.min(...v),r=Math.max(...v)-lo||1;
+  const P=v.map((y,i)=>[w-14-i*(w-28)/(v.length-1),70-(y-lo)/r*42]);
+  s.setAttribute('viewBox',`0 0 ${w} 90`);
+  const L=[...new Set([0,P.length-1])];
+  s.innerHTML=`<polyline points="${P.map(p=>p.join()).join(' ')}" fill="none" stroke="#a58bf5" stroke-width="3" stroke-linejoin="round"/>`+P.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#6a4fc4"/>`).join('')+L.map(i=>`<text x="${i?4:w-4}" y="${P[i][1]-10}" direction="ltr" text-anchor="${i?'start':'end'}" font-size="13" fill="#38296b">${+v[i]}</text>`).join('');
+}
+
+/* ---------- הזנת ארוחה ---------- */
+const treatDay=()=>day(cur).treat||mealsOf(cur).some(m=>m.type==='treat');
+function rCompose(){
+  const box=$('compose');box.hidden=!draft;if(!draft)return;
+  const M=MEALS[draft.type], act=document.activeElement?.id, noCarb=draft.type==='lunch'&&treatDay();
+  let past='';
+  if(draft.type==='treat'){const s=sunday(cur);for(let i=0;i<7;i++){const d=add(s,i);if(d!==cur&&mealsOf(d).some(m=>m.type==='treat'))past=`<p class="note">השבוע כבר סימנת מנה מותרת ביום ${DF[i]}. כדאי לדבר עם המאמנת.</p>`}}
+  box.innerHTML=`<h3>${M.n}</h3><p class="soft">${M.tip}${M.kc?`<br>${M.kc} קלוריות, ${M.pr} גרם חלבון`:''}</p>${past}`+
+  (draft.type==='lunch'?`<div class="row" style="margin-top:12px"><button class="chip" id="c-treat" aria-pressed="${!!treatDay()}">היום יש לי מנה מותרת</button></div>`:'')+
+  M.g.map((g,gi)=>{
+    if(g.k==='carb'&&noCarb)return'<p class="note">ביום של מנה מותרת אין פחמימה בצהריים.</p>';
+    const sel=draft.sel[g.k]||[], full=g.max&&sel.length>=g.max;
+    return`<fieldset><legend>${g.t} <small>${g.h||'אחד לבחירה'}</small></legend><div class="row">${g.o.map((o,i)=>`<button class="chip" id="c-${gi}-${i}" data-g="${gi}" data-o="${i}" aria-pressed="${sel.includes(o)}" ${full&&!sel.includes(o)?'disabled':''}>${esc(o)}</button>`).join('')}</div>${g.snack?`<select id="snack" aria-label="חטיף מהרשימה"><option value="">או חטיף מהרשימה, עד 150 קלוריות</option>${['חטיפי אנרגיה וקורנפלקס','חטיפים','מתוקים'].map(c=>`<optgroup label="${c}">${FOODS[c].filter(f=>f.k<=150).map(f=>{const v=`${f.n}, ${f.k} קלוריות`;return`<option value="${esc(v)}" ${sel.includes(v)?'selected':''}>${esc(v)}</option>`}).join('')}</optgroup>`).join('')}</select>`:''}</fieldset>`}).join('')+
+  `<label for="extra" style="margin-top:18px">${draft.type==='treat'?'מה אכלת?':'אכלת משהו אחר או נוסף? (יופיע בסיכום למאמנת)'}</label><input id="extra" autocomplete="off" value="${esc(draft.extra)}"><p class="soft" id="miss" style="margin-top:10px"></p><button class="btn save" id="ok">✓ ${draft.id?'לשמור את השינוי':'אכלתי'}</button><button class="btn alt" id="cancel" style="margin-top:8px;width:100%">ביטול</button>`;
+  check();if(act)$(act)?.focus({preventScroll:true});
+}
+function check(){
+  const M=MEALS[draft.type], miss=M.g.filter(g=>!(draft.sel[g.k]||[]).length&&!(g.k==='carb'&&draft.type==='lunch'&&treatDay()));
+  $('miss').textContent=miss.length?'עוד לא סימנת: '+miss.map(g=>g.t).join(', '):'';
+  $('ok').disabled=!Object.values(draft.sel).some(a=>a.length)&&!draft.extra.trim();
+}
+const pick=t=>{draft={type:t,sel:{},extra:'',id:null,time:null};rDay();rCompose();$('compose').scrollIntoView({behavior:'smooth',block:'start'})};
+$('meals').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;if(draft?.type===b.dataset.k){draft=null;rDay();rCompose()}else pick(b.dataset.k)};
+$('compose').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.g){const g=MEALS[draft.type].g[b.dataset.g],o=g.o[b.dataset.o],s=draft.sel[g.k]||[];draft.sel[g.k]=s.includes(o)?s.filter(x=>x!==o):g.max?[...s,o]:[o];rCompose()}
+  else if(b.id==='c-treat'){if(mealsOf(cur).some(m=>m.type==='treat')){say('כבר סימנת היום מנה מותרת');return}const on=!day(cur).treat;if(on)delete draft.sel.carb;save(cur,{treat:on});rCompose()}
+  else if(b.id==='cancel'){draft=null;rDay();rCompose()}
+  else if(b.id==='ok'){
+    const M=MEALS[draft.type], id=draft.id||'m'+Date.now().toString(36);
+    const items=M.g.flatMap(g=>draft.sel[g.k]||[]), n=M.n, time=draft.time||hm(), m={type:draft.type,time,items,sel:Object.fromEntries(M.g.map(g=>[g.k,draft.sel[g.k]||[]])),extra:draft.extra.trim()};
+    draft=null;save(cur,{meals:{[id]:m}});rCompose();say(`${n} נשמרה, ${time}`);$('ateh').scrollIntoView({behavior:'smooth',block:'start'});
+  }};
+$('compose').addEventListener('input',e=>{if(e.target.id==='extra'){draft.extra=e.target.value;check()}});
+$('compose').addEventListener('change',e=>{if(e.target.id==='snack'){draft.sel.fat=e.target.value?[e.target.value]:[];rCompose()}});
+
+/* ---------- חלון ---------- */
+const D=$('dlg');D.onclick=e=>{if(e.target===D)D.close()};
+$('tiles').onclick=e=>{
+  const id=e.target.closest('[data-m]')?.dataset.m;if(!id)return;
+  const d=cur,m=mealsOf(d).find(x=>x.id===id),M=MEALS[m.type]||MEALS.treat;
+  D.innerHTML=`<h2>${M.n}</h2><p style="margin:10px 0">${[...(m.items||[]),m.extra].filter(Boolean).map(esc).join('<br>')}</p><label for="mt">שעה<input type="time" id="mt" value="${esc(m.time)}"></label><div class="row" style="margin-top:16px"><button class="btn" id="m-ok">לשמור</button><button class="btn alt" id="m-ed">לערוך מה אכלתי</button><button class="btn alt" id="m-del">למחוק</button></div>`;
+  $('m-ok').onclick=()=>{const t=$('mt').value;if(t&&t!==m.time)save(d,{meals:{[id]:{time:t}}});D.close()};
+  $('m-ed').onclick=()=>{D.close();pick(m.type);draft={type:m.type,sel:JSON.parse(JSON.stringify(m.sel||{})),extra:m.extra||'',id,time:m.time};rCompose()};
+  $('m-del').onclick=()=>{save(d,{meals:{[id]:null}});if(draft?.id===id){draft=null;rCompose()}D.close();say('הארוחה נמחקה')};
+  D.showModal();
+};
+
+/* ---------- שדות יומיים ---------- */
+$('wplus').onclick=()=>save(cur,{water:(day(cur).water||0)+250});
+$('wminus').onclick=()=>save(cur,{water:Math.max(0,(day(cur).water||0)-250)});
+const num=(id,lo,hi,msg)=>$(id).onchange=e=>{const s=e.target.value.replace(id==='steps'?/[,.\s]/g:/\s/g,'').replace(',','.');if(!s){save(cur,{[id]:null});return}const v=+s;if(!(v>=lo&&v<=hi)){say(msg);e.target.value=day(cur)[id]??'';return}save(cur,id==='steps'?{steps:v,goal:null}:{[id]:v});e.target.value=v};
+num('weight',25,300,'המשקל לא נראה תקין');num('steps',0,150000,'מספר הצעדים לא נראה תקין');
+$('note').onchange=e=>save(cur,{note:e.target.value.trim()});
+const commit=()=>{const a=document.activeElement;if(['weight','steps','note'].includes(a?.id))a.blur()};
+const go=d=>{commit();cur=d;draft=null;$('sum').hidden=true;render();rCompose()};
+$('prev').onclick=()=>go(add(cur,-1));$('next').onclick=()=>{if(cur<today())go(add(cur,1))};
+$('copy').onclick=async()=>{
+  commit();const d=day(cur),P=plan(cur),ms=mealsOf(cur);
+  const t=[`סיכום יום ${DF[at(cur).getDay()]} ${short(cur)}`,`מים: ${lit(d.water||0)}`,d.weight&&`משקל: ${d.weight} ק״ג`,(d.steps||hit(cur))&&`צעדים: ${d.steps?d.steps.toLocaleString('en-US'):'הגעתי ליעד של 8,000'}${hit(cur)?' ✨':''}`,
+   (P.t||P.a.length)&&`אימון: ${[P.t,P.a.length&&'בטן '+P.a.join(', ')].filter(Boolean).join(' + ')} ${d.done?'🩷 בוצע':'(עוד לא סומן)'}`,
+   ...ms.map(m=>`${m.time} ${(MEALS[m.type]||MEALS.treat).n}: ${[...(m.items||[]),m.extra&&(m.type==='treat'?m.extra:'בנוסף: '+m.extra)].filter(Boolean).join(', ')}`),d.note&&`לעדכון: ${d.note}`].filter(Boolean).join('\n');
+  try{await navigator.clipboard.writeText(t);say('הסיכום הועתק, אפשר להדביק בהודעה')}catch{$('sum').value=t;$('sum').hidden=false;$('sum').select();say('אפשר להעתיק את הטקסט מהתיבה')}
+};
+
+/* ---------- אימונים ---------- */
+function rWeek(){
+  const ds=DN.map((_,i)=>add(wk,i)), t=today(), act=document.activeElement?.id;
+  $('wlabel').textContent=(wk===sunday(t)?'השבוע שלי':'שבוע '+short(ds[0])+' עד '+short(ds[6]));
+  const row=(label,f)=>`<tr><th colspan="7" scope="rowgroup">${label}</th></tr><tr>${ds.map((d,i)=>`<td>${f(d,i)}</td>`).join('')}</tr>`;
+  $('week').innerHTML=`<thead><tr>${ds.map((d,i)=>`<th scope="col" class="${d===t?'now':''}">${DN[i]}<br>${short(d)}</th>`).join('')}</tr></thead><tbody>`+
+   row('סוג אימון',(d,i)=>{const P=plan(d);return`<button id="w-t${i}" data-w="t" data-d="${d}" class="${P.t?P.k:'none'}" aria-label="סוג אימון ליום ${DF[i]}: ${P.t||'ריק'}">${P.t||'+'}</button>`})+
+   row('תרגיל בטן',(d,i)=>{const a=plan(d).a;return`<button id="w-a${i}" data-w="a" data-d="${d}" class="${a.length?'':'none'}" aria-label="תרגיל בטן ליום ${DF[i]}: ${a.join(', ')||'ריק'}">${a.join(', ')||'+'}</button>`})+
+   row('מה היה בפועל',(d,i)=>`<button id="w-d${i}" data-w="d" data-d="${d}" class="${day(d).done?'':'none'}" aria-pressed="${!!day(d).done}" aria-label="ביצעתי ביום ${DF[i]}" ${d>t?'disabled':''}>${day(d).done?'🩷':'♡'}</button>`)+
+   row('הגעתי ליעד של 8,000 צעדים',(d,i)=>`<button id="w-s${i}" data-w="s" data-d="${d}" class="${hit(d)?'':'none'}" aria-pressed="${!!hit(d)}" aria-label="8,000 צעדים ביום ${DF[i]}" ${d>t?'disabled':''}>${hit(d)?'✨':'✧'}</button>`)+'</tbody>';
+  const prev=ds.some(d=>{const P=plan(add(d,-7));return P.t||P.a.length});$('copyweek').hidden=!prev;
+  if(act?.startsWith('w-'))$(act)?.focus({preventScroll:true});
+  const a=plan(t).a;document.querySelectorAll('[data-abs]').forEach(x=>{const on=a.includes(+x.dataset.abs);x.classList.toggle('today',on);x.querySelector('.tag').hidden=!on});
+}
+$('week').onclick=e=>{
+  const b=e.target.closest('[data-w]');if(!b||b.disabled)return;const d=b.dataset.d,nm='יום '+DF[at(d).getDay()];
+  if(b.dataset.w==='d'){save(d,{done:!day(d).done});return}
+  if(b.dataset.w==='s'){save(d,{goal:!hit(d)});return}
+  if(b.dataset.w==='t'){
+    D.innerHTML=`<h2>איזה אימון ב${nm}?</h2><div class="opts">${Object.entries(TYPES).map(([k,v])=>`<button class="chip" data-v="${k}" aria-pressed="${day(d).plan===k}">${k.length===1?'אימון ':''}${v}</button>`).join('')}</div><button class="btn alt" data-v="">בלי אימון</button>`;
+    D.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{save(d,{plan:x.dataset.v||null});D.close()});
+  }else{
+    let a=[...plan(d).a];
+    D.innerHTML=`<h2>תרגיל בטן ל${nm}</h2><p class="soft">אפשר לבחור יותר מאחד.</p><div class="opts">${WORK.abs.x.map((x,i)=>`<button class="chip" data-v="${i+1}" aria-pressed="${a.includes(i+1)}">${i+1}. ${x.n}</button>`).join('')}</div><button class="btn" id="a-ok">לשמור</button>`;
+    D.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{const n=+x.dataset.v;a=a.includes(n)?a.filter(y=>y!==n):[...a,n].sort((p,q)=>p-q);x.setAttribute('aria-pressed',a.includes(n))});
+    $('a-ok').onclick=()=>{save(d,{abs:a});D.close()};
+  }
+  D.showModal();
+};
+$('wprev').onclick=()=>{wk=add(wk,-7);rWeek()};$('wnext').onclick=()=>{wk=add(wk,7);rWeek()};
+$('copyweek').onclick=()=>{let n=0;for(let i=0;i<7;i++){const d=add(wk,i),o=day(add(d,-7)),c=day(d);if((o.plan||o.abs?.length)&&!c.plan&&!c.abs?.length){save(d,{plan:o.plan||null,abs:o.abs||[]});n++}}say(n?'השיבוץ הועתק לימים הריקים':'אין ימים ריקים להעתקה')};
+$('workouts').innerHTML=Object.entries(WORK).map(([k,w])=>`<section id="s-${k}"><div class="head" style="--c:${w.c}"><h2>${w.t}</h2></div><div class="card">${w.x.map((x,i)=>`<article class="ex" style="--c:${w.c}" ${k==='abs'?`data-abs="${i+1}"`:''}><div class="n">${i+1}</div><div><h3>${x.n}</h3><p class="tag soft" hidden>נבחר להיום 💪🏻</p><p class="dose">${x.d}</p><p>${x.h}</p>${x.c?`<p><b>דגש מהמאמנת:</b> ${x.c}</p>`:''}<div class="row">${x.v.map((v,j)=>`<a class="btn" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">▶ ${x.vl?.[j]||'סרטון הדגמה'}</a>`).join('')}${x.t?'<button class="btn alt" data-timer>שעון 60 שניות</button>':''}</div></div></article>`).join('')}</div></section>`).join('');
+let tick=null,tbtn=null;
+const stopT=t=>{clearInterval(tick);tick=null;if(tbtn)tbtn.textContent=t;tbtn=null};
+$('workouts').onclick=e=>{
+  const b=e.target.closest('[data-timer]');if(!b)return;const same=b===tbtn;if(tick)stopT('שעון 60 שניות');if(same)return;
+  let ac;try{ac=new AudioContext()}catch{}
+  tbtn=b;const end=Date.now()+60000,f=()=>{const s=Math.ceil((end-Date.now())/1000);if(s>0){b.textContent=`${s} שניות, לעצור`;return}
+    stopT('סיימת! עוד פעם?');try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.6)}catch{}};
+  f();tick=setInterval(f,250);
+};
+const jump=k=>$(k?'s-'+k:'weekcard').scrollIntoView({behavior:'smooth',block:'start'});
+document.querySelector('.jump').onclick=e=>{const k=e.target.dataset.j;if(k)jump(k)};
+$('strip').onclick=()=>{const P=plan(cur);wk=sunday(cur);show('train');jump(WORK[P.k]?P.k:P.t?'':'abs')};
+
+/* ---------- הנחיות ---------- */
+const rFoods=()=>{const q=$('q').value.trim();$('foods').innerHTML=Object.entries(FOODS).map(([c,l])=>{const r=l.filter(f=>!q||f.n.includes(q));return r.length?`<h3 style="margin-top:20px">${c}</h3><ul class="foods">${r.map(f=>`<li><span>${esc(f.n)}</span><span>${f.k} קל׳${f.p>=0?`, ${f.p} ג׳ חלבון`:''}</span></li>`).join('')}</ul>`:''}).join('')||'<p class="soft" style="margin-top:14px">המאכל הזה לא מופיע ברשימה.</p>'};
+$('q').oninput=rFoods;rFoods();
+[0,1,2].forEach(i=>$('t'+i).onchange=()=>{const w=[0,1,2].map(j=>$('t'+j).value);if(w.some(x=>!x)||w[0]>=w[1]||w[1]>=w[2]){say('השעות צריכות להיות בסדר עולה');render();return}put('settings','9999-12-31',{water:w});say('השעות נשמרו')});
+
+/* ---------- גיבוי ---------- */
+$('b-out').onclick=async()=>{
+  commit();const t=JSON.stringify({app:'totzaot',docs:view});
+  try{await navigator.clipboard.writeText(t);say('הגיבוי הועתק')}catch{$('b-in').value=t;$('b-in').focus();$('b-in').select();say('אפשר להעתיק את הטקסט מהתיבה')}
+};
+$('b-load').onclick=()=>{
+  let docs;try{const o=JSON.parse($('b-in').value.trim());if(o.app==='totzaot'&&obj(o.docs))docs=Object.entries(o.docs).filter(([id,x])=>/^(d-\d{4}-\d\d-\d\d|settings)$/.test(id)&&obj(x))}catch{}
+  if(!docs?.length){say('זה לא נראה כמו גיבוי מלא של האפליקציה');return}
+  for(const [id,x] of docs){const {date,...rest}=x;put(id,id==='settings'?'9999-12-31':id.slice(2),rest)}
+  $('b-in').value='';say('הגיבוי שוחזר');
+};
+
+/* ---------- ניווט ---------- */
+function show(t){tab=t;for(const k of ['day','train','guide']){$('p-'+k).hidden=k!==t;document.querySelector(`[data-t=${k}]`).toggleAttribute('aria-current',false);if(k===t)document.querySelector(`[data-t=${k}]`).setAttribute('aria-current','page')}if(location.hash.slice(1)!==t)try{history.replaceState(null,'','#'+t)}catch{}render()}
+document.querySelector('nav').onclick=e=>{const t=e.target.dataset.t;if(t){show(t);scrollTo(0,0)}};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['day','train','guide'].includes(h)&&h!==tab)show(h)});
+function render(){rWater();rDay();rWeek();waterTimes().forEach((t,i)=>{if(document.activeElement!==$('t'+i))$('t'+i).value=t})}
+const roll=()=>{const t=today();if(t!==seenToday){if(cur===seenToday){cur=t;wk=sunday(t);draft=null;rCompose()}seenToday=t;render()}else rWater()};
+setInterval(roll,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)roll()});
+
+$('stars').innerHTML=[[60,60,9],[150,120,5],[250,50,7],[330,130,6],[500,60,8],[560,120,5],[690,50,10],[750,130,6],[610,40,4],[200,180,5],[460,170,5],[100,30,4],[380,190,7],[720,210,5]].map(([x,y,r])=>`<path class="tw" d="M${x} ${y-r}q${r*.15} ${r*.85} ${r} ${r}q${-r*.85} ${r*.15} ${-r} ${r}q${-r*.15} ${-r*.85} ${-r} ${-r}q${r*.85} ${-r*.15} ${r} ${-r}z"/>`).join('');
+
+const start=s=>{if(s?.cur&&s.on===today()){cur=s.cur;wk=s.wk;draft=s.draft}const h=location.hash.slice(1);show(['day','train','guide'].includes(h)?h:s?.tab||'day');rCompose()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({cur,wk,tab,draft,on:today()}));
+start({});if(hot?.ready)hot.ready(start);
+connect();
+}
+</script>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
