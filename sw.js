@@ -1,6 +1,6 @@
 // קודם רשת (כדי לקבל עדכונים), ובלי רשת מהזיכרון.
 // הכתובת משותפת עם אפליקציות נוספות, לכן נוגעים רק בזיכרון ששמו מתחיל ב-totzaot.
-const CACHE = 'totzaot-v2';
+const CACHE = 'totzaot-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-512.png'];
 const FONTS = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
 
