@@ -211,7 +211,6 @@ const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c
 const FAT=['חצי אבוקדו','2 כפות טחינה','2 כפיות שמן זית','8 שקדים','4 אגוזי מלך'];
 const MEALS={
  breakfast:{n:'ארוחת בוקר',c:'#ffe6bd',kc:250,pr:20,tip:'שעות מומלצות: 10:00 עד 11:30',g:[
-  {k:'drink',t:'משקה',h:'עד כוס חלב סויה ביום',o:['שוקו','תה']},
   {k:'protein',t:'חלבון',o:['מעדן חלבון סויה','משקה חלבון']}]},
  lunch:{n:'ארוחת צהריים',c:'#bfe6ff',kc:550,pr:40,tip:'לפחות 1 ליטר מים עד הארוחה הזאת',g:[
   {k:'protein',t:'חלבון',o:['חבילת טופו','שעועית לבנה 250 גרם','גרגירי חומוס 250 גרם','עדשים 220 גרם','אפונה 250 גרם','אדממה 250 גרם','2 שניצל תירס צמחוני','3 בורגר צמחוני טבעול']},
@@ -226,6 +225,8 @@ const MEALS={
   {k:'protein',t:'חלבון',o:['חביתת טופו 150 גרם','אפונה 200 גרם','גרגרי חומוס 200 גרם','2 כפות ממרח גבינה סויה 9%']},
   {k:'fat',t:'מנת שומן',o:[...FAT,'2 כפות חומוס']},
   {k:'veg',t:'ירקות',h:'3 עד 4 לבחירה',max:4,o:['מלפפון','עגבנייה','12 עגבניות שרי','גמבה','גזר','בצל','קישוא 100 גרם','סלק','כרוב מבושל 100 גרם','ברוקולי מבושל 100 גרם','כרובית מבושלת 100 גרם','שעועית ירוקה 100 גרם']}]},
+ drink:{n:'קפה / שוקו',c:'#f3dcc8',sub:'עד כוס חלב סויה ביום',tip:'מותר עד כוס אחת של חלב סויה ביום, לכל המשקאות יחד. שותה פעמיים? חצי כוס חלב בכל פעם.',g:[
+  {k:'drink',t:'מה שתית?',o:['קפה','שוקו']}]},
  treat:{n:'מנה מותרת',c:'#c9f0ea',tip:'פעם בשבוע, בתיאום עם המאמנת. היום בלי פחמימה בצהריים.',g:[]}
 };
 const F=s=>s.trim().split('\n').map(l=>{const [n,k,p]=l.split('|');return{n,k:+k,p:p&&+p}});
@@ -447,10 +448,10 @@ function rDay(){
   s.textContent=(P.t?`יום של אימון ${P.t}`:'יום של תרגילי בטן')+(P.a.length?(P.t?' + בטן ':' ')+P.a.join(', '):'')+' 💪🏻'+(d.done?' 🩷':'');
   $('ateh').textContent=isT?'אכלתי היום':'אכלתי ביום '+DF[at(cur).getDay()];
   $('tiles').innerHTML=ms.map(m=>{const M=MEALS[m.type]||MEALS.treat;return`<button class="tile" data-m="${esc(m.id)}" style="--c:${M.c}"><time>${esc(m.time)}</time><b>${M.n}</b><span>${[...(m.items||[]),m.extra].filter(Boolean).map(esc).join(', ')}</span></button>`}).join('')||'<p class="empty">כל ארוחה שתסמני תופיע כאן כמשבצת עם השעה.</p>';
-  const last=ms.filter(m=>m.type!=='treat').at(-1);
+  const last=ms.filter(m=>m.type!=='treat'&&m.type!=='drink').at(-1);
   $('gap').textContent=isT&&last&&mins(last.time)+180<1440?`הארוחה הבאה מומלצת בין ${clock(mins(last.time)+180)} ל-${clock(mins(last.time)+240)}.`:'';
   const have=new Set(ms.map(m=>m.type));
-  $('meals').innerHTML=Object.entries(MEALS).map(([k,M])=>`<button data-k="${k}" id="mk-${k}" aria-pressed="${draft?.type===k}" style="--c:${M.c}">${M.n}<small>${have.has(k)?'✓ נאכלה':M.kc?M.kc+' קלוריות':'פעם בשבוע'}</small></button>`).join('');
+  $('meals').innerHTML=Object.entries(MEALS).map(([k,M])=>`<button data-k="${k}" id="mk-${k}" aria-pressed="${draft?.type===k}" style="--c:${M.c}">${M.n}<small>${have.has(k)&&k!=='drink'?'✓ נאכלה':(have.has(k)?'✓ ':'')+(M.sub||(M.kc?M.kc+' קלוריות':'פעם בשבוע'))}</small></button>`).join('');
   for(const [id,v] of [['weight',d.weight],['steps',d.steps],['note',d.note]])if(document.activeElement!==$(id))$(id).value=v??'';
   /* משקל */
   const W=Object.values(view).filter(x=>x.weight&&x.date<=cur).sort((a,b)=>a.date<b.date?-1:1).slice(-14), pr=W.filter(x=>x.date<cur).at(-1);
@@ -484,7 +485,7 @@ function rCompose(){
     if(g.k==='carb'&&noCarb)return'<p class="note">ביום של מנה מותרת אין פחמימה בצהריים.</p>';
     const sel=draft.sel[g.k]||[], full=g.max&&sel.length>=g.max;
     return`<fieldset><legend>${g.t} <small>${g.h||'אחד לבחירה'}</small></legend><div class="row">${g.o.map((o,i)=>`<button class="chip" id="c-${gi}-${i}" data-g="${gi}" data-o="${i}" aria-pressed="${sel.includes(o)}" ${full&&!sel.includes(o)?'disabled':''}>${esc(o)}</button>`).join('')}</div>${g.snack?`<select id="snack" aria-label="חטיף מהרשימה"><option value="">או חטיף מהרשימה, עד 150 קלוריות</option>${['חטיפי אנרגיה וקורנפלקס','חטיפים','מתוקים'].map(c=>`<optgroup label="${c}">${FOODS[c].filter(f=>f.k<=150).map(f=>{const v=`${f.n}, ${f.k} קלוריות`;return`<option value="${esc(v)}" ${sel.includes(v)?'selected':''}>${esc(v)}</option>`}).join('')}</optgroup>`).join('')}</select>`:''}</fieldset>`}).join('')+
-  `<label for="extra" style="margin-top:18px">${draft.type==='treat'?'מה אכלת?':'אכלת משהו אחר או נוסף? (יופיע בסיכום למאמנת)'}</label><input id="extra" autocomplete="off" value="${esc(draft.extra)}"><p class="soft" id="miss" style="margin-top:10px"></p><button class="btn save" id="ok">✓ ${draft.id?'לשמור את השינוי':'אכלתי'}</button><button class="btn alt" id="cancel" style="margin-top:8px;width:100%">ביטול</button>`;
+  `<label for="extra" style="margin-top:18px">${draft.type==='treat'?'מה אכלת?':draft.type==='drink'?'להוסיף פרט? (לא חובה)':'אכלת משהו אחר או נוסף? (יופיע בסיכום למאמנת)'}</label><input id="extra" autocomplete="off" value="${esc(draft.extra)}"><p class="soft" id="miss" style="margin-top:10px"></p><button class="btn save" id="ok">✓ ${draft.id?'לשמור את השינוי':draft.type==='drink'?'שתיתי':'אכלתי'}</button><button class="btn alt" id="cancel" style="margin-top:8px;width:100%">ביטול</button>`;
   check();if(act)$(act)?.focus({preventScroll:true});
 }
 function check(){
@@ -502,7 +503,7 @@ $('compose').onclick=e=>{
   else if(b.id==='ok'){
     const M=MEALS[draft.type], id=draft.id||'m'+Date.now().toString(36);
     const items=M.g.flatMap(g=>draft.sel[g.k]||[]), n=M.n, time=draft.time||hm(), m={type:draft.type,time,items,sel:Object.fromEntries(M.g.map(g=>[g.k,draft.sel[g.k]||[]])),extra:draft.extra.trim()};
-    draft=null;save(cur,{meals:{[id]:m}});rCompose();say(`${n} נשמרה, ${time}`);$('ateh').scrollIntoView({behavior:'smooth',block:'start'});
+    draft=null;save(cur,{meals:{[id]:m}});rCompose();say(`${n} ${m.type==='drink'?'נשמר':'נשמרה'}, ${time}`);$('ateh').scrollIntoView({behavior:'smooth',block:'start'});
   }};
 $('compose').addEventListener('input',e=>{if(e.target.id==='extra'){draft.extra=e.target.value;check()}});
 $('compose').addEventListener('change',e=>{if(e.target.id==='snack'){draft.sel.fat=e.target.value?[e.target.value]:[];rCompose()}});
@@ -512,10 +513,10 @@ const D=$('dlg');D.onclick=e=>{if(e.target===D)D.close()};
 $('tiles').onclick=e=>{
   const id=e.target.closest('[data-m]')?.dataset.m;if(!id)return;
   const d=cur,m=mealsOf(d).find(x=>x.id===id),M=MEALS[m.type]||MEALS.treat;
-  D.innerHTML=`<h2>${M.n}</h2><p style="margin:10px 0">${[...(m.items||[]),m.extra].filter(Boolean).map(esc).join('<br>')}</p><label for="mt">שעה<input type="time" id="mt" value="${esc(m.time)}"></label><div class="row" style="margin-top:16px"><button class="btn" id="m-ok">לשמור</button><button class="btn alt" id="m-ed">לערוך מה אכלתי</button><button class="btn alt" id="m-del">למחוק</button></div>`;
+  D.innerHTML=`<h2>${M.n}</h2><p style="margin:10px 0">${[...(m.items||[]),m.extra].filter(Boolean).map(esc).join('<br>')}</p><label for="mt">שעה<input type="time" id="mt" value="${esc(m.time)}"></label><div class="row" style="margin-top:16px"><button class="btn" id="m-ok">לשמור</button><button class="btn alt" id="m-ed">לערוך</button><button class="btn alt" id="m-del">למחוק</button></div>`;
   $('m-ok').onclick=()=>{const t=$('mt').value;if(t&&t!==m.time)save(d,{meals:{[id]:{time:t}}});D.close()};
-  $('m-ed').onclick=()=>{D.close();pick(m.type);draft={type:m.type,sel:JSON.parse(JSON.stringify(m.sel||{})),extra:m.extra||'',id,time:m.time};rCompose()};
-  $('m-del').onclick=()=>{save(d,{meals:{[id]:null}});if(draft?.id===id){draft=null;rCompose()}D.close();say('הארוחה נמחקה')};
+  $('m-ed').onclick=()=>{D.close();pick(m.type);draft={type:m.type,sel:JSON.parse(JSON.stringify(m.sel||{})),extra:[...(m.type==='breakfast'?m.sel?.drink||[]:[]),m.extra].filter(Boolean).join(', '),id,time:m.time};rCompose()};
+  $('m-del').onclick=()=>{save(d,{meals:{[id]:null}});if(draft?.id===id){draft=null;rCompose()}D.close();say(m.type==='drink'?'המשקה נמחק':'הארוחה נמחקה')};
   D.showModal();
 };
 
