@@ -91,7 +91,7 @@ table.week{width:100%;border-collapse:separate;border-spacing:3px;table-layout:f
 .week th[colspan]{text-align:start;font:500 15px Fredoka,Arial;padding:10px 4px 2px}
 .week td{padding:0}
 .week td button{width:100%;min-height:52px;border-radius:14px;background:#f1eaff;padding:0;font:600 15px/1.15 Fredoka,Arial;overflow-wrap:anywhere}
-.week td button.A{background:#bfe6ff}.week td button.B{background:#d8c7ff}.week td button.dance{background:#ffc9e5}.week td button.yoga{background:#c9f0ea}.week td button.other{background:#ffe6bd}
+.week td button.A{background:#bfe6ff}.week td button.B{background:#d8c7ff}.week td button.dance{background:#ffc9e5}.week td button.yoga{background:#c9f0ea}.week td button.other{background:#ffe6bd}.week td button.yogadance{background:linear-gradient(#c9f0ea 35%,#ffc9e5 65%);font-size:13px}
 .week td button.none{color:#7c6caa;font-weight:400}
 .week td button:disabled{opacity:.4;cursor:default}
 .ex{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;padding:18px 0;border-top:2px solid #ece3ff}
@@ -335,7 +335,7 @@ const FOODS={
 כף צ'ילי מתוק מאסטר שף (15 גרם)|21
 כף צ'ילי מתוק מופחת סוכר קנור (15 גרם)|13`)};
 
-const TYPES={A:'A',B:'B',dance:'ריקוד',yoga:'יוגה',other:'אחר'};
+const TYPES={A:'A',B:'B',dance:'ריקוד',yoga:'יוגה',yogadance:'יוגה + ריקוד',other:'אחר'};
 const BIKE='שכבי על הגב, ידיים מאחורי הראש ורגליים באוויר. קרבי מרפק לברך הנגדית בזמן שהרגל השנייה נמתחת, והחליפי צד.',
  CRUNCH='שכבי על הגב, ברכיים כפופות וכפות רגליים על הרצפה. הרימי ראש ושכמות בכוח הבטן, בלי למשוך את הצוואר, ורדי לאט.',
  REV='שכבי על הגב והרימי רגליים כפופות. הקפיצי את האגן מעט מהרצפה בכוח הבטן והורידי בשליטה.',
